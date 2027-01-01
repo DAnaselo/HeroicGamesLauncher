@@ -34,9 +34,10 @@ const Achievement = ({ achievement }: { achievement: GameAchievement }) => {
     )
   }
 
+  // Spans rather than divs, as buttons can't contain block elements
   const content = (
     <>
-      <div
+      <span
         className={`achievement-icon rarity-${achievement.rarity_level_slug}`}
       >
         <img
@@ -47,15 +48,15 @@ const Achievement = ({ achievement }: { achievement: GameAchievement }) => {
           }
           alt=""
         />
-      </div>
-      <div className="achievement-text">
+      </span>
+      <span className="achievement-text">
         <span className="achievement-title">{name}</span>
         <span className="achievement-desc">{description}</span>
         <span className="achievement-rarity">
           {achievement.rarity_level_description} ·{' '}
           {rarityFormatter.format(achievement.rarity / 100)}
         </span>
-      </div>
+      </span>
     </>
   )
 
