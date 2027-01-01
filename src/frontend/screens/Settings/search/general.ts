@@ -86,6 +86,12 @@ export const generalSearchEntries: SettingsSearchEntry[] = [
     titleKey: 'setting.disablePlaytimeSync'
   },
   {
+    id: 'achievementPopups',
+    tab: 'general',
+    sectionKey: 'settings.section.gameplay',
+    titleKey: 'setting.achievementPopups.title'
+  },
+  {
     id: 'shortcutsToDesktop',
     tab: 'general',
     sectionKey: 'settings.section.gameplay',

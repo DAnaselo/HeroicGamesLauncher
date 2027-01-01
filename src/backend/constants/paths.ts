@@ -93,4 +93,5 @@ export function fixAsarPath(origin: string): string {
   return origin
 }
 
+export const achievementSoundPath = join(publicDir, 'achievement.wav')
 export const windowIcon = fixAsarPath(join(publicDir, 'icon.png'))

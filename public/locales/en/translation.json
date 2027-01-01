@@ -1100,6 +1100,9 @@
     },
     "next": "Next",
     "notify": {
+        "achievement": {
+            "unlocked": "Achievement unlocked"
+        },
         "error": {
             "move": "Error moving the game",
             "reparing": "Error repairing"
@@ -1257,6 +1260,10 @@
     "Recent": "Played recently",
     "search": "Search for games",
     "setting": {
+        "achievementPopups": {
+            "description": "Show a pop-up when you unlock an achievement in a GOG or Epic game",
+            "title": "Show achievement pop-ups"
+        },
         "adddesktopshortcuts": "Add desktop shortcuts automatically",
         "addgamestoapplications": "Add games to applications automatically",
         "addgamestoapplications-description": "Create an app shortcut whenever a game is installed.",

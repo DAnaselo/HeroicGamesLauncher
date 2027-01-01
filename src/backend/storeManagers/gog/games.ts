@@ -48,6 +48,8 @@ import {
   getRunnerLogWriter
 } from 'backend/logger'
 import { GOGUser } from './user'
+import { createCometAchievementListener } from 'backend/achievements/comet'
+import { configStore as globalConfigStore } from 'backend/constants/key_value_stores'
 import { toIntlLocale } from 'common/utils'
 import { parseGogdlOutput } from 'backend/cloud_saves/parse'
 import { backupSaves } from 'backend/cloud_saves/backup'
@@ -806,8 +808,12 @@ export default class GOGGame implements Game {
       child.stdout.on('data', (data: string) => {
         cometLogWriter.writeString(data)
       })
+      const onCometOutput = createCometAchievementListener(async () =>
+        this.getAchievements(globalConfigStore.get('language', 'en'))
+      )
       child.stderr.on('data', (data: string) => {
         cometLogWriter.writeString(data)
+        onCometOutput(data)
       })
       logInfo(`Launching Comet!`, LogPrefix.Gog)
     }
