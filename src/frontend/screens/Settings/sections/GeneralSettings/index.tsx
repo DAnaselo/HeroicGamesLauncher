@@ -28,6 +28,7 @@ import {
   UseDarkTrayIcon,
   UseFramelessWindow,
   WinePrefixesBasePath,
+  AchievementPopups,
   PlaytimeSync,
   AnalyticsOptIn,
   BackupSaves,
@@ -81,6 +82,7 @@ export default function GeneralSettings() {
       >
         <MinimizeOnGameLaunch />
         <PlaytimeSync />
+        <AchievementPopups />
         <BackupSaves />
         <Shortcuts />
       </SettingsCard>

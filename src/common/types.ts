@@ -129,6 +129,7 @@ export type ExperimentalFeatures = {
 }
 
 export interface AppSettings extends GameSettings {
+  achievementPopups: boolean
   analyticsOptIn: boolean
   addDesktopShortcuts: boolean
   addStartMenuShortcuts: boolean

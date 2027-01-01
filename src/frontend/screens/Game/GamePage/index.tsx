@@ -255,12 +255,14 @@ export default React.memo(function GamePage(): JSX.Element | null {
     const updateAchievements = async () => {
       if (!isPlaying && previousIsPlaying.current)
         window.api.clearAchievementCache(appName)
-      // Steam (Aurelia) and GOG localize achievements by the UI language
+      // Steam (Aurelia), GOG and Epic localize achievements by the UI language
       setAchievements(
         await window.api.getAchievements(
           appName,
           runner,
-          runner === 'steam' || runner === 'gog' ? i18n.language : undefined
+          ['steam', 'gog', 'legendary'].includes(runner)
+            ? i18n.language
+            : undefined
         )
       )
     }

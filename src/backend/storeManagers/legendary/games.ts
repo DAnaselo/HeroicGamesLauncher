@@ -10,7 +10,8 @@ import {
   InstallProgress,
   LaunchOption,
   CloudSyncResult,
-  GameSettings
+  GameSettings,
+  GameAchievement
 } from 'common/types'
 import { GameConfig } from '../../game_config'
 import { GlobalConfig } from '../../config'
@@ -75,6 +76,10 @@ import {
 import { LegendaryCommand } from './commands'
 import { isRetryableStatus } from './playtime'
 import { LegendaryUser } from './user'
+import { getEpicAchievements } from './achievements'
+import { isEnabled as isEosOverlayEnabled } from './eos_overlay/eos_overlay'
+import { pollAchievements } from 'backend/achievements/poller'
+import { achievementPopupsEnabled } from 'backend/achievements/popup'
 import { getUmuId } from 'backend/wiki_game_info/umu/utils'
 import thirdParty from './thirdParty'
 import { Path } from 'backend/schemas'
@@ -352,6 +357,46 @@ export default class LegendaryGame implements Game {
       .toLowerCase()
       .replace(/[^a-z ]/g, '')
       .replaceAll(' ', '-')
+  }
+
+  async getAchievements(lang = 'en-US'): Promise<GameAchievement[]> {
+    const { namespace } = this.getGameInfo()
+    if (!namespace || !isOnline() || !LegendaryUser.isLoggedIn()) return []
+
+    try {
+      return (await getEpicAchievements(namespace, lang)) ?? []
+    } catch (error) {
+      logWarning(
+        `Failed to get Epic achievements for ${this.appName}: ${summarizeError(error)}`,
+        LogPrefix.Legendary
+      )
+      return []
+    }
+  }
+
+  /**
+   * Shows popups for achievements unlocked from now on
+   * @returns Function to call once the game exited
+   */
+  private watchAchievements(): () => Promise<void> {
+    const { namespace } = this.getGameInfo()
+    if (
+      !namespace ||
+      !LegendaryUser.isLoggedIn() ||
+      !achievementPopupsEnabled()
+    ) {
+      return async () => Promise.resolve()
+    }
+
+    const language = configStore.get('language', 'en')
+    // The EOS Overlay (not available on macOS) has its own popups
+    const overlayEnabled = isMac
+      ? Promise.resolve(false)
+      : isEosOverlayEnabled(this.appName).catch(() => false)
+
+    return pollAchievements(async () =>
+      (await overlayEnabled) ? [] : getEpicAchievements(namespace, language)
+    )
   }
 
   private emptyExtraInfo = {
@@ -1162,16 +1207,19 @@ export default class LegendaryGame implements Game {
       status: 'playing'
     })
 
-    const { error } = await libraryManagerMap['legendary'].runRunnerCommand(
-      command,
-      {
+    const stopWatchingAchievements = offlineMode
+      ? undefined
+      : this.watchAchievements()
+
+    const { error } = await libraryManagerMap['legendary']
+      .runRunnerCommand(command, {
         abortId: this.appName,
         env: commandEnv,
         wrappers: wrappers,
         logMessagePrefix: `Launching ${gameInfo.title}`,
         logWriters: gameSettings.verboseLogs ? [logWriter] : []
-      }
-    )
+      })
+      .finally(() => void stopWatchingAchievements?.())
 
     launchCleanup(rpcClient)
 
