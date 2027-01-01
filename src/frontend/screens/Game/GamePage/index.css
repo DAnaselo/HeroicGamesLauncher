@@ -455,6 +455,37 @@
   filter: blur(4px) opacity(0.7);
 }
 
+.achievementsTab button.achievement-item {
+  border: none;
+  cursor: pointer;
+}
+
+.achievementsTab button.achievement-item:hover {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.achievementsTab button.achievement-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Keeps its space, so the card doesn't change its size on hover */
+.achievementsTab .hidden-achievement .achievement-desc {
+  opacity: 0;
+}
+
+.achievementsTab .hidden-achievement:hover .achievement-desc,
+.achievementsTab .hidden-achievement:focus-visible .achievement-desc {
+  opacity: 1;
+}
+
+/* Touchscreens can't hover */
+@media (hover: none) {
+  .achievementsTab .hidden-achievement .achievement-desc {
+    opacity: 1;
+  }
+}
+
 .gameConfigContainer .anticheatInfo {
   max-width: 72ch;
   margin: 0;
