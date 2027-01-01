@@ -827,7 +827,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
                     index="achievements"
                     className="achievementsTab"
                   >
-                    <Achievements achievements={achievements} />
+                    <Achievements key={appName} achievements={achievements} />
                   </TabPanel>
 
                   <TabPanel

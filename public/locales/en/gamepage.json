@@ -179,6 +179,11 @@
         "getting-download-size": "Getting download size",
         "getting-install-size": "Getting install size",
         "heroicLogoAlt": "Heroic Games Launcher logo",
+        "hiddenAchievement": {
+            "noDescription": "The store does not provide a description",
+            "reveal": "Click to reveal",
+            "title": "Hidden achievement"
+        },
         "hoursPlayedShort": "{{hours}} hours",
         "info": "Info",
         "installation": "Installation",
